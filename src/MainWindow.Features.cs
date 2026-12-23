@@ -266,8 +266,8 @@ public partial class MainWindow
 
     private void Defaults_Click(object sender, RoutedEventArgs e)
     {
-        Say("Windows lets only you choose the default app.\n\nIn the page that opens, search for .zip (then .rar, .7z, .iso) and choose Prime Extractor. Install with the setup first.");
-        try { Process.Start(new ProcessStartInfo("ms-settings:defaultapps") { UseShellExecute = true }); }
+        Say("Windows lets only you choose the default app.\n\nOn the page that opens, click .zip (and .rar, .7z if you like) and choose Prime Extractor.");
+        try { Process.Start(new ProcessStartInfo("ms-settings:defaultapps?registeredAppUser=Prime%20Extractor") { UseShellExecute = true }); }
         catch (Exception ex) { Say(ex.Message); }
     }
 

@@ -6,4 +6,4 @@ if ($LASTEXITCODE) { throw 'publish failed' }
 .\sign.ps1 (Resolve-Path publish\PrimeExtractor.exe)
 & "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" /Q installer.iss
 if ($LASTEXITCODE) { throw 'setup failed' }
-.\sign.ps1 (Resolve-Path release\PrimeExtractor-Setup-1.0.0.exe)
+.\sign.ps1 (Resolve-Path release\PrimeExtractor-Setup-1.0.1.exe)

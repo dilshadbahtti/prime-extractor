@@ -469,7 +469,7 @@ public partial class MainWindow : Window
     }
 
     private void About_Click(object sender, RoutedEventArgs e) =>
-        MessageBox.Show(this, "Prime Extractor 1.0\nby Dilshad\n\nUses the 7-Zip engine (www.7-zip.org), GNU LGPL; see engine\\License.txt.", "About");
+        MessageBox.Show(this, "Prime Extractor 1.0.1\nby Dilshad\n\nUses the 7-Zip engine (www.7-zip.org), GNU LGPL; see engine\\License.txt.", "About");
 
     private void Window_Drop(object sender, DragEventArgs e)
     {

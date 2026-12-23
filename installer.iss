@@ -2,13 +2,13 @@
 [Setup]
 AppId={{8E0B6C52-2F1B-4E0E-9B3A-7C5D4A1F9E21}
 AppName=Prime Extractor
-AppVersion=1.0.0
+AppVersion=1.0.1
 AppPublisher=Dilshad
 DefaultDirName={autopf}\Prime Extractor
 DefaultGroupName=Prime Extractor
 PrivilegesRequired=lowest
 OutputDir=release
-OutputBaseFilename=PrimeExtractor-Setup-1.0.0
+OutputBaseFilename=PrimeExtractor-Setup-1.0.1
 SetupIconFile=src\app.ico
 UninstallDisplayIcon={app}\PrimeExtractor.exe
 Compression=lzma2
@@ -139,4 +139,13 @@ Root: HKA; Subkey: "Software\Classes\Directory\shell\PrimeExtractorAdd"; ValueTy
 Root: HKA; Subkey: "Software\Classes\Directory\shell\PrimeExtractorAdd\command"; ValueType: string; ValueData: """{app}\PrimeExtractor.exe"" --add ""%1"""; Flags: uninsdeletekey; Tasks: shell
 
 [Run]
+; Windows lets only the person change a choice already made (for example another archiver), so take them straight to that page.
+Filename: "ms-settings:defaultapps?registeredAppUser=Prime%20Extractor"; Description: "Open ZIP files with Prime Extractor (choose it on the Windows page that opens)"; Flags: shellexec postinstall skipifsilent nowait; Tasks: assoc; Check: ZipChosenElsewhere
 Filename: "{app}\PrimeExtractor.exe"; Description: "Open Prime Extractor"; Flags: nowait postinstall skipifsilent
+
+[Code]
+function ZipChosenElsewhere: Boolean;
+var id: String;
+begin
+  Result := RegQueryStringValue(HKCU, 'Software\Microsoft\Windows\CurrentVersion\Explorer\FileExts\.zip\UserChoice', 'ProgId', id) and (id <> 'PrimeExtractor.Archive');
+end;

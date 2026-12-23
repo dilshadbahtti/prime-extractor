@@ -2,7 +2,7 @@
 
 A free archive manager for Windows with a classic layout: menu, big toolbar buttons, your folders and the inside of the archive in one list.
 
-**Download:** get `PrimeExtractor-Setup-1.0.0.exe` from [Releases](../../releases/latest). It installs for the current user; no administrator needed.
+**Download:** get `PrimeExtractor-Setup-1.0.1.exe` from [Releases](../../releases/latest). It installs for the current user; no administrator needed.
 
 ## What it does
 
